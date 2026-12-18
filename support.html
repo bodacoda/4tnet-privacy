@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4tNet – Support</title>
+  <meta name="description" content="Support and frequently asked questions about the 4tNet app. / Support und häufige Fragen zur App 4tNet.">
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1d2330;
+      --muted: #5b6475;
+      --accent: #4a52d6;
+      --border: #e3e6ec;
+      --badge-bg: #e9eafb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1218;
+        --card: #171b23;
+        --text: #e6e9ef;
+        --muted: #9aa3b2;
+        --accent: #8d94ff;
+        --border: #262c37;
+        --badge-bg: #1b1f3d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+    header { padding-top: 48px; padding-bottom: 8px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.02em; }
+    .logo { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; }
+    .logo svg { width: 24px; height: 24px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 28px 0 8px; }
+    .meta { color: var(--muted); margin: 0; }
+    .lang-switch { margin: 12px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .summary, .contact {
+      margin: 28px 0 8px; padding: 20px 22px;
+      background: var(--badge-bg); border-radius: 14px; border: 1px solid var(--border);
+    }
+    .summary strong { color: var(--accent); }
+    .summary p { margin: 0; }
+    .contact h2 { margin-top: 0; }
+    .contact p { margin: 6px 0; }
+    .button {
+      display: inline-block; margin-top: 8px; padding: 10px 18px;
+      background: var(--accent); color: #fff; border-radius: 10px;
+      text-decoration: none; font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) { .button { color: #0f1218; } }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 8px 22px 14px; margin: 16px 0; }
+    h2 { font-size: 1.15rem; margin: 16px 0 6px; }
+    ul { padding-left: 1.2em; margin: 8px 0; }
+    li { margin: 4px 0; }
+    details { border-top: 1px solid var(--border); padding: 12px 0; }
+    details:first-of-type { border-top: none; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 8px 0 0; }
+    a { color: var(--accent); }
+    address { font-style: normal; }
+    .note { color: var(--muted); font-size: 0.9rem; }
+    .divider { max-width: 760px; margin: 56px auto 0; border: none; border-top: 2px solid var(--border); }
+    footer { color: var(--muted); font-size: 0.9rem; padding-top: 24px; padding-bottom: 48px; }
+    @media (max-width: 480px) {
+      h1 { font-size: 1.6rem; }
+      section, .summary, .contact { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== English ===================== -->
+  <div lang="en">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M7.5 12h2.5l1.5-3 2 6 1.5-3h1.5"/>
+          </svg>
+        </div>
+        4tNet
+      </div>
+      <h1>Support</h1>
+      <p class="meta">Help and frequently asked questions about 4tNet</p>
+      <p class="lang-switch"><a href="#deutsch" hreflang="de">Deutsche Version ↓</a></p>
+    </header>
+
+    <main>
+      <div class="contact">
+        <h2>Contact</h2>
+        <p>Do you have a question, a problem or a suggestion for improvement? Send me an email. I usually reply within a few days.</p>
+        <p>Please include your device model, iOS or macOS version, app version and, if you know it, the FortiOS version of your firewall. Never send tokens or passwords.</p>
+        <a class="button" href="mailto:bmengler@me.com?subject=4tNet%20Support">Support</a>
+      </div>
+
+      <section>
+        <h2>Frequently asked questions</h2>
+
+        <details>
+          <summary>The app cannot connect to my FortiGate. What should I check?</summary>
+          <p>Make sure the REST API administrator exists and its token is correct, the administrator profile allows what you want to do, and <em>Trusted Hosts</em> includes the address of your iPhone, iPad or Mac. Check the address, the HTTPS port and (if you use one) the VDOM. In the app, the error message shows whether the connection, the certificate or the login failed.</p>
+        </details>
+
+        <details>
+          <summary>The app reports a certificate problem.</summary>
+          <p>FortiGates often use a self-signed certificate. In the device settings you can pin the certificate fingerprint (recommended) or choose another trust mode. If the certificate on the firewall was replaced, the stored fingerprint no longer matches and has to be updated.</p>
+        </details>
+
+        <details>
+          <summary>Some entries are empty, or I get HTTP 424 or a permission error.</summary>
+          <p>The API administrator’s profile probably lacks read access to that area, or the VDOM is wrong. Give the profile at least read access to the affected area and check the VDOM in the device settings.</p>
+        </details>
+
+        <details>
+          <summary>Why does a static route show as “Not active”?</summary>
+          <p>The app compares the configured route with the firewall’s routing table. A route is not active if, for example, its interface is down or a route with a better distance or priority wins. Dynamic and SD-WAN gateways are taken into account.</p>
+        </details>
+
+        <details>
+          <summary>How do I try the app without a firewall?</summary>
+          <p>Tap <em>Try the demo</em> on the empty devices screen, or choose <em>Demo device with sample data</em> in the + menu. The demo device works offline with sample data.</p>
+        </details>
+
+        <details>
+          <summary>The iCloud sync does not bring my devices to another device.</summary>
+          <p>iCloud Keychain must be on for the same Apple ID on all devices, and <em>Sync via iCloud Keychain</em> has to be switched on in 4tNet on each device (Devices → iCloud). Changes can take a minute; tap <em>Sync now</em>. <em>Last sync</em> shows when the last sync happened.</p>
+        </details>
+
+        <details>
+          <summary>Face ID asks again and again, or I am locked out.</summary>
+          <p>Under Devices → Security you can choose after how long the app asks again, or switch the lock off. Your device passcode works as a fallback. The demo device is never locked.</p>
+        </details>
+
+        <details>
+          <summary>The USB console cable does not work on the Mac.</summary>
+          <p>Plug in the cable before you open the console and pick its port in the device settings. Some USB serial adapters need a driver on some systems. A Bluetooth console adapter needs the Bluetooth permission.</p>
+        </details>
+
+        <details>
+          <summary>Is 4tNet made by Fortinet?</summary>
+          <p>No. 4tNet is an independent project and is not affiliated with, endorsed or supported by Fortinet, Inc. For problems with your firewall itself, please contact your Fortinet partner or support.</p>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ===================== Deutsch ===================== -->
+  <div lang="de" id="deutsch">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M7.5 12h2.5l1.5-3 2 6 1.5-3h1.5"/>
+          </svg>
+        </div>
+        4tNet
+      </div>
+      <h1>Support</h1>
+      <p class="meta">Hilfe und häufige Fragen zu 4tNet</p>
+    </header>
+
+    <main>
+      <div class="contact">
+        <h2>Kontakt</h2>
+        <p>Du hast eine Frage, ein Problem oder einen Verbesserungsvorschlag? Schreib mir eine E-Mail. Ich antworte in der Regel innerhalb weniger Tage.</p>
+        <p>Bitte gib dabei möglichst dein Gerätemodell, die iOS- bzw. macOS-Version, die App-Version und, falls bekannt, die FortiOS-Version deiner Firewall an. Schick nie Token oder Passwörter.</p>
+        <a class="button" href="mailto:bmengler@me.com?subject=4tNet%20Support">Support</a>
+      </div>
+
+      <section>
+        <h2>Häufige Fragen</h2>
+
+        <details>
+          <summary>Die App kann sich nicht mit meiner FortiGate verbinden. Was soll ich prüfen?</summary>
+          <p>Prüfe, ob der REST-API-Administrator existiert und das Token stimmt, ob das Administratorprofil das Gewünschte erlaubt und ob bei <em>Trusted Hosts</em> die Adresse deines iPhone, iPad oder Mac eingetragen ist. Kontrolliere Adresse, HTTPS-Port und (falls genutzt) die VDOM. Die Fehlermeldung in der App zeigt, ob Verbindung, Zertifikat oder Anmeldung scheitert.</p>
+        </details>
+
+        <details>
+          <summary>Die App meldet ein Zertifikatsproblem.</summary>
+          <p>FortiGates verwenden oft ein selbstsigniertes Zertifikat. In den Geräteeinstellungen kannst du den Fingerabdruck des Zertifikats hinterlegen (empfohlen) oder einen anderen Vertrauensmodus wählen. Wurde das Zertifikat auf der Firewall getauscht, passt der gespeicherte Fingerabdruck nicht mehr und muss aktualisiert werden.</p>
+        </details>
+
+        <details>
+          <summary>Manche Einträge sind leer, oder ich bekomme HTTP 424 bzw. einen Berechtigungsfehler.</summary>
+          <p>Vermutlich fehlt dem Profil des API-Administrators das Leserecht für diesen Bereich, oder die VDOM stimmt nicht. Gib dem Profil mindestens Leserecht für den betroffenen Bereich und prüfe die VDOM in den Geräteeinstellungen.</p>
+        </details>
+
+        <details>
+          <summary>Warum steht bei einer statischen Route „Nicht aktiv“?</summary>
+          <p>Die App vergleicht die konfigurierte Route mit der Routing-Tabelle der Firewall. Eine Route ist nicht aktiv, wenn zum Beispiel ihre Schnittstelle down ist oder eine Route mit besserer Distanz oder Priorität gewinnt. Dynamische und SD-WAN-Gateways werden berücksichtigt.</p>
+        </details>
+
+        <details>
+          <summary>Wie probiere ich die App ohne Firewall aus?</summary>
+          <p>Tippe auf dem leeren Geräte-Bildschirm auf <em>Demo ausprobieren</em> oder wähle im +-Menü <em>Demo-Gerät mit Beispieldaten</em>. Das Demo-Gerät arbeitet offline mit Beispieldaten.</p>
+        </details>
+
+        <details>
+          <summary>Der iCloud-Abgleich bringt meine Geräte nicht auf ein anderes Gerät.</summary>
+          <p>Der iCloud-Schlüsselbund muss für dieselbe Apple-ID auf allen Geräten an sein, und <em>Über iCloud-Schlüsselbund abgleichen</em> muss in 4tNet auf jedem Gerät eingeschaltet sein (Geräte → iCloud). Änderungen können eine Minute dauern; tippe auf <em>Jetzt abgleichen</em>. <em>Letzter Abgleich</em> zeigt, wann zuletzt abgeglichen wurde.</p>
+        </details>
+
+        <details>
+          <summary>Face ID fragt immer wieder, oder ich bin ausgesperrt.</summary>
+          <p>Unter Geräte → Sicherheit kannst du wählen, nach welcher Zeit die App erneut fragt, oder die Sperre ausschalten. Ersatzweise gilt dein Gerätecode. Das Demo-Gerät wird nie gesperrt.</p>
+        </details>
+
+        <details>
+          <summary>Das USB-Konsolenkabel funktioniert am Mac nicht.</summary>
+          <p>Stecke das Kabel an, bevor du die Konsole öffnest, und wähle seinen Anschluss in den Geräteeinstellungen. Manche USB-Seriell-Adapter brauchen auf manchen Systemen einen Treiber. Ein Bluetooth-Konsolenadapter braucht die Bluetooth-Berechtigung.</p>
+        </details>
+
+        <details>
+          <summary>Stammt 4tNet von Fortinet?</summary>
+          <p>Nein. 4tNet ist ein unabhängiges Projekt und steht in keiner Verbindung zu Fortinet, Inc., wird weder empfohlen noch unterstützt. Bei Problemen mit der Firewall selbst wende dich an deinen Fortinet-Partner oder den Support.</p>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    © 2026 4tNet · <a href="index.html">Privacy Policy / Datenschutz</a> · <a href="mailto:bmengler@me.com">Contact / Kontakt</a>
+  </footer>
+</body>
+</html>
